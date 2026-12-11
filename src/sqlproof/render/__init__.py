@@ -1,0 +1,1 @@
+"""Rendering: rich terminal output."""
