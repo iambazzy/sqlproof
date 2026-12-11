@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Mohammad Basit", email = "mohammadbasit0404@gmail.com" }]
-keywords = ["sql", "text-to-sql", "differential-testing", "query-equivalence", "llm", "testing", "sqlite"]
+keywords = ["sql", "text-to-sql", "nl2sql", "llm-evaluation", "differential-testing", "query-equivalence", "sql-testing", "counterexample", "sqlite", "data-quality", "cli"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
@@ -31,6 +31,7 @@ dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
 
 [project.urls]
 Homepage = "https://github.com/iambazzy/sqlproof"
+Source = "https://github.com/iambazzy/sqlproof"
 Issues = "https://github.com/iambazzy/sqlproof/issues"
 
 [project.scripts]

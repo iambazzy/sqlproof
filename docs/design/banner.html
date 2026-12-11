@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;background:linear-gradient(135deg,#0a1a3a 0%,#0c2466 55%,#1239a8 100%);color:#fff;position:relative;overflow:hidden;font-family:'Poppins',sans-serif}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff18 1.5px,transparent 1.6px);background-size:28px 28px;mask-image:linear-gradient(90deg,#0000 20%,#000 90%)}
+.kick{position:absolute;left:72px;top:78px;font:600 17px 'DejaVu Sans Mono';letter-spacing:4px;color:#c6f432}
+.t{position:absolute;left:68px;top:112px;font:700 128px/1 'Montserrat';letter-spacing:-5px}
+.t b{color:#c6f432;font-weight:700}
+.q{position:absolute;left:74px;top:272px;width:560px;font:600 36px/1.2 'Poppins';color:#e8efff}
+.q em{font-style:normal;background:#c6f432;color:#0a1a3a;padding:0 10px;border-radius:8px}
+.s{position:absolute;left:76px;top:402px;width:500px;font:400 22px/1.5 'Poppins';color:#a9bcec}
+.tag{position:absolute;left:76px;bottom:58px;display:flex;gap:14px;font:600 16px 'DejaVu Sans Mono'}
+.tag span{border:2px solid #c6f432;color:#c6f432;border-radius:8px;padding:8px 14px}
+svg{position:absolute;left:0;top:0}
+text{font-family:'DejaVu Sans Mono',monospace}
+</style></head><body><div class="dots"></div>
+<svg width="1280" height="640" viewBox="0 0 1280 640">
+<defs><clipPath id="a"><circle cx="860" cy="300" r="190"/></clipPath></defs>
+<circle cx="860" cy="300" r="190" fill="#4f86ff" fill-opacity=".22" stroke="#8fb3ff" stroke-width="3"/>
+<circle cx="1040" cy="300" r="190" fill="#4f86ff" fill-opacity=".22" stroke="#8fb3ff" stroke-width="3"/>
+<g clip-path="url(#a)"><circle cx="1040" cy="300" r="190" fill="#8fb3ff" fill-opacity=".38"/></g>
+<text x="770" y="150" font-size="22" fill="#cfe0ff" font-weight="700">query A</text>
+<text x="1060" y="150" font-size="22" fill="#cfe0ff" font-weight="700">query B</text>
+<g font-size="19" fill="#eaf1ff" text-anchor="middle"><text x="950" y="262">alice  40</text><text x="950" y="298">bob    25</text><text x="950" y="334">carol  80</text></g>
+<text x="950" y="372" font-size="15" fill="#a9bcec" text-anchor="middle" font-weight="700" letter-spacing="2">SAME ROWS</text>
+<g transform="translate(790 252)"><rect x="-62" y="-28" width="124" height="108" rx="0" fill="none"/></g>
+<g transform="translate(772 330)" text-anchor="middle"><rect x="-72" y="-26" width="144" height="42" rx="10" fill="#c6f432"/><text y="3" font-size="17" fill="#0a1a3a" font-weight="700">(7, NULL)</text></g>
+<text x="772" y="368" text-anchor="middle" font-size="14" fill="#c6f432" font-weight="700" letter-spacing="1">ONLY IN A</text>
+<text x="1130" y="300" text-anchor="middle" font-size="20" fill="#7f97d6">(nothing)</text>
+<text x="1130" y="328" text-anchor="middle" font-size="15" fill="#7f97d6" letter-spacing="1">ONLY IN B</text>
+<text x="950" y="580" text-anchor="middle" font-size="21" fill="#c6f432" font-weight="700">NOT IN  ≠  NOT EXISTS  ·  1 row apart</text>
+</svg>
+<div class="kick">SQL · DIFFERENTIAL TESTING</div>
+<div class="t">sql<b>proof</b></div>
+<div class="q">Don't trust generated SQL. <em>Prove</em> which query is right.</div>
+<div class="s">Run candidate queries on a tiny synthetic database and find the exact row where they disagree.</div>
+<div class="tag"><span>pip install</span><span>sqlproof check</span></div>
+</body></html>

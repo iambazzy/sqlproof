@@ -60,6 +60,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -e .
-      - run: (sqlproof check examples/shop/schema.sql examples/shop/big_spenders.sql; test $? -eq 1)
+      - name: check exits 1 when the candidates differ
+        run: |
+          set +e
+          sqlproof check examples/shop/schema.sql examples/shop/big_spenders.sql
+          test $? -eq 1
       - run: sqlproof resolve examples/shop/schema.sql examples/shop/big_spenders.sql --answer B,A --emit-test test_intent.py
       - run: pip install pytest && pytest -q test_intent.py

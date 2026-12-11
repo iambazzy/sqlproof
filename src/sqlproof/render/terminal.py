@@ -16,8 +16,8 @@ from ..engine import Query, Result
 from ..plan import Option
 from ..session import Question, Session
 
-ACCENT = "#2dd4bf"  # teal
-BLUE = "#38bdf8"
+ACCENT = "#c6f432"  # lime
+BLUE = "#6ea8ff"
 GOLD = "#fde68a"
 RED = "#fb7185"
 DIM = "#8b93a7"
@@ -89,7 +89,7 @@ def _option_panel(session: Session, option: Option) -> Panel:
     title = Text.assemble(
         (f" {option.label} ", f"bold #0b1220 on {ACCENT}"), (f"  {len(members)} candidate(s)", DIM)
     )
-    return Panel(Group(*parts), title=title, title_align="left", border_style="#1f6f66", padding=(0, 1))
+    return Panel(Group(*parts), title=title, title_align="left", border_style="#5b7a12", padding=(0, 1))
 
 
 def render_question(session: Session, question: Question, number: int, console: Console) -> None:
@@ -217,7 +217,7 @@ def render_resolved(session: Session, console: Console, *, test_path: str | None
     chosen = session.resolved
     if chosen is None:
         return
-    console.print(Rule(Text(" resolved ", style=f"bold {ACCENT}"), style="#1f6f66"))
+    console.print(Rule(Text(" resolved ", style=f"bold {ACCENT}"), style="#5b7a12"))
     console.print(
         Text.assemble(
             ("✓ ", "bold #4ade80"),

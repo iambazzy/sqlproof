@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="sqlproof: two queries, one tiny database that tells them apart" width="100%">
+  <img src="docs/assets/banner.png" alt="sqlproof: two queries, one tiny database that tells them apart" width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/iambazzy/sqlproof/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/iambazzy/sqlproof/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-2dd4bf">
-  <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20deps-2%20(sqlglot%2C%20rich)-14b8a6">
-  <img alt="Typed" src="https://img.shields.io/badge/mypy-strict-5eead4">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-99f6e4">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-2f6bff">
+  <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20deps-2%20(sqlglot%2C%20rich)-1f4fd8">
+  <img alt="Typed" src="https://img.shields.io/badge/mypy-strict-6ea8ff">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-c6f432">
 </p>
 
 <p align="center">
@@ -71,7 +71,9 @@ That one-row database is the whole bug report. `NOT IN` returns nothing as soon 
 ## Install and use
 
 ```bash
-pip install -e .          # Python 3.11+, two dependencies: sqlglot and rich
+git clone https://github.com/iambazzy/sqlproof.git && cd sqlproof
+pip install .             # Python 3.11+, two dependencies: sqlglot and rich
+# or, without cloning:  pip install git+https://github.com/iambazzy/sqlproof
 ```
 
 ```bash
