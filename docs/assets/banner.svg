@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="sqlproof: two queries, one tiny database that proves they differ">
+  <defs>
+    <radialGradient id="glow" cx="18%" cy="0%" r="85%">
+      <stop offset="0" stop-color="#0f4a47"/>
+      <stop offset="0.55" stop-color="#0a1c24"/>
+      <stop offset="1" stop-color="#07111a"/>
+    </radialGradient>
+    <linearGradient id="word" x1="0" x2="1">
+      <stop offset="0" stop-color="#99f6e4"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#glow)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#grid)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="72" y="150" font-size="92" font-weight="700" fill="url(#word)" letter-spacing="-2">sql<tspan fill="#ffffff">proof</tspan></text>
+    <text x="76" y="200" font-size="24" fill="#cfe9e6" font-family="ui-sans-serif, -apple-system, Segoe UI, Inter, sans-serif">Two queries. <tspan font-weight="700" fill="#5eead4">One tiny database</tspan> that tells them apart.</text>
+    <text x="76" y="236" font-size="16" fill="#7f9aa3" font-family="ui-sans-serif, -apple-system, Segoe UI, Inter, sans-serif">Find the plausible-looking SQL that quietly means something else,</text>
+    <text x="76" y="260" font-size="16" fill="#7f9aa3" font-family="ui-sans-serif, -apple-system, Segoe UI, Inter, sans-serif">then settle it by answering one plain-English question.</text>
+    <g font-size="13" fill="#5eead4">
+      <rect x="76" y="290" width="200" height="30" rx="15" fill="#0b2a2e" stroke="#14535a"/>
+      <text x="96" y="310">differential testing</text>
+      <rect x="288" y="290" width="150" height="30" rx="15" fill="#0b2a2e" stroke="#14535a"/>
+      <text x="308" y="310">row shrinking</text>
+      <rect x="450" y="290" width="176" height="30" rx="15" fill="#0b2a2e" stroke="#14535a"/>
+      <text x="470" y="310">~log2(n) questions</text>
+    </g>
+
+    <!-- a miniature counterexample -->
+    <g transform="translate(700 44)" font-size="14">
+      <rect width="500" height="272" rx="14" fill="#0a1a22" stroke="#14535a"/>
+      <text x="20" y="30" fill="#7f9aa3">orders</text>
+      <g fill="#7f9aa3" font-size="12">
+        <text x="20" y="56">id</text><text x="90" y="56">customer_id</text><text x="230" y="56">total</text>
+      </g>
+      <path d="M20 64H320" stroke="#14535a"/>
+      <g fill="#e6edf3">
+        <text x="20" y="88">1</text><text x="90" y="88">1</text><text x="230" y="88" fill="#fde68a">100</text>
+      </g>
+
+      <g transform="translate(20 116)">
+        <rect width="215" height="112" rx="10" fill="#0b2a2e" stroke="#2dd4bf" stroke-opacity="0.6"/>
+        <rect x="14" y="-11" width="26" height="22" rx="4" fill="#2dd4bf"/>
+        <text x="22" y="5" fill="#04201f" font-weight="700">A</text>
+        <text x="16" y="38" fill="#cfe9e6">WHERE total <tspan fill="#fb7185">&gt;</tspan> 100</text>
+        <text x="16" y="76" fill="#7f9aa3" font-style="italic">(no rows)</text>
+      </g>
+      <g transform="translate(265 116)">
+        <rect width="215" height="112" rx="10" fill="#0b2a2e" stroke="#2dd4bf" stroke-opacity="0.6"/>
+        <rect x="14" y="-11" width="26" height="22" rx="4" fill="#2dd4bf"/>
+        <text x="22" y="5" fill="#04201f" font-weight="700">B</text>
+        <text x="16" y="38" fill="#cfe9e6">WHERE total <tspan fill="#fb7185">&gt;=</tspan> 100</text>
+        <text x="16" y="76" fill="#e6edf3">name = Ann</text>
+      </g>
+      <text x="250" y="252" fill="#5eead4" font-size="13" text-anchor="middle">exactly 100: included or not?</text>
+    </g>
+  </g>
+</svg>
